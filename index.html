@@ -254,6 +254,27 @@ const top_=$("top");
 const showTop=()=>{top_.hidden=window.scrollY<300};
 addEventListener("scroll",showTop,{passive:true});showTop();
 top_.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+/* 最新の曲リストをスプレッドシートから読み込む（失敗したら上の内蔵データのまま表示する） */
+(()=>{
+  const FEED="https://script.google.com/macros/s/AKfycbyRoFVaC3Y1fXARpx3u_FN1Kiamh0TLrZVyf7X9ev5qofqImjnVjtZ71LFD7aDmcWyM/exec", KEY="hw-songs-v1";
+  const isDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+  const apply=d=>{
+    if(!d||!Array.isArray(d.songs)||!d.songs.length)return false;
+    const songs=d.songs.filter(r=>Array.isArray(r)&&typeof r[0]==="string"&&r[0]&&typeof r[1]==="string")
+      .map(r=>[r[0].slice(0,80),r[1].slice(0,80),isDate(r[3])?r[3]:"",r[2]===1?1:0]);
+    if(!songs.length)return false;
+    SONGS.length=0;songs.forEach(x=>SONGS.push(x));
+    if(d.yomi&&typeof d.yomi==="object"){Object.keys(YOMI).forEach(k=>delete YOMI[k]);
+      Object.keys(d.yomi).forEach(k=>{if(typeof d.yomi[k]==="string")YOMI[k]=d.yomi[k]})}
+    if(isDate(d.latest)){const [y,m,dd]=d.latest.split("-").map(Number);$("updated").textContent=y+"年"+m+"月"+dd+"日 更新"}
+    chips.forEach(c=>{c.querySelector("small").textContent=SONGS.filter(s=>pass(s,c.dataset.mode)).length});
+    render();return true};
+  try{const c=localStorage.getItem(KEY);if(c)apply(JSON.parse(c))}catch(e){}
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),10000);
+  fetch(FEED,{signal:ctl.signal,credentials:"omit"}).then(r=>r.json()).then(d=>{
+    if(apply(d)){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+  }).catch(()=>{}).finally(()=>clearTimeout(t));
+})();
 </script>
 <script>
 /* Coming soon のカードは、ボタンを押したときだけ作って表示する */
