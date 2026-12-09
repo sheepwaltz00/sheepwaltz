@@ -23,6 +23,12 @@ h1{font-weight:400;font-size:clamp(28px,8vw,36px);line-height:1.4;text-wrap:bala
 .frames{display:flex;gap:12px;margin-top:22px}
 .frame{position:relative;flex:1 1 0;min-width:0;background:#fffaf0;border-radius:2px;box-shadow:0 4px 8px #6b542040;padding:14px 10px 16px;text-align:center}.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;background:#c9a96a}.frame::before{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%)}.frame::after{right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .frames .frame:nth-child(1){transform:rotate(-1deg)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:start}
+.frames .frame.news{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;padding:8px}.frames .frame.news p{margin:2px 0 0}
+.frames .frame.works{transform:none!important;aspect-ratio:16/9;padding:7px}.frames .frame.works::before,.frames .frame.works::after{z-index:2}
+.works .mv{position:relative;z-index:1;width:100%;height:100%;background:#3a2c16;border-radius:4px;overflow:hidden}.works .mv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wmeta{grid-column:2;text-align:center}.wmeta .sub{margin:0;font-size:12px;line-height:1.4;color:var(--soft)}.wmeta .cap{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--ink);-webkit-text-stroke:.3px currentColor}
+.wmeta .wrow{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:8px}.wmeta .go{position:relative;font:inherit;font-size:13px;padding:5px 12px;border:0;border-radius:2px;color:#6b3f37;cursor:pointer;transform:rotate(-2deg);background:#f0c9bd;-webkit-text-stroke:.3px currentColor}.wmeta .go:active{transform:rotate(-2deg) translateY(2px)}.wmeta .go[hidden]{display:none}.wmeta a{font-size:12px;color:var(--ink)}.wmeta :focus-visible,.works :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .frames .frame:nth-child(2){transform:rotate(1deg)}
 .frame .fh{margin:0;font-size:18px;color:var(--ink)}
 .frame p{font-size:14px;color:var(--soft)}
@@ -144,7 +150,7 @@ footer{margin-top:28px;text-align:center;font-size:14px;color:var(--soft)}
 <a href="https://note.com/waltz_sheep" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5a2.100 2.100 0 0 1 3 3L8 19zM14 7l3 3M12 20h8"/></svg></span><small>note</small></a>
 <button type="button" id="soonBtn"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9z"/></svg></span><small>ひつじ会</small></button>
 </nav>
-<div class="frames"><section class="frame"><h2 class="fh">お知らせ</h2><p>準備中</p></section><section class="frame wk"><h2 class="fh">作品</h2><p>歌ってみた</p><button type="button" class="go worksOpen">▶ ランダム再生</button></section><div id="worksBox" hidden></div></div>
+<div class="frames"><section class="frame news"><h2 class="fh">お知らせ</h2><p>準備中</p></section><section class="frame works"><div class="mv" id="wkMv" role="region" aria-label="歌ってみたの動画"></div></section><div class="wmeta"><p class="cap" id="wkCap"></p><p class="sub" id="wkSub"></p></div></div>
 <div class="memo" id="goList" role="button" tabindex="0" aria-label="曲リストへ移動"><h1>歌える曲リスト</h1>
 <p class="lead">ここから選んで、リクエストしてね。<br>曲名を押すとコピーできます。</p></div>
 <svg class="down" viewBox="0 0 32 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3c-3 10 2 21-1 35"/><path d="M6 29l10 12 10-12"/></svg>
