@@ -11,7 +11,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひつじのわるつ｜HOME</title>
-<meta name="claude:search" content="ひつじのわるつのホームページ。プロフィールと各SNSへのリンクのほか、歌える曲のリストとリクエスト窓があり、曲名やアーティストで探したり、おまかせで1曲選んだり、曲名をコピーしてコメントに貼れる。開くと最初に封筒から手紙が出る演出があり。おすすめの小花マークと、覚えたばかりのNEWマークが付く。REALITY・X・YouTube・noteへのリンク、準備中のリクエスト窓、アイコンで開くプロフィール、最後に手描きのサインとネームロゴ、お知らせと作品の準備中の枠、メンバーシープ（ひつじ会）の案内と今月の特典と2周年カウントダウンもある。あたたかいくすみ黄色の便箋に、アイコンの写真を貼ったような見た目。">
+<meta name="claude:search" content="ひつじのわるつのホームページ。プロフィールと各SNSへのリンクのほか、歌える曲のリストとリクエスト窓があり、曲名やアーティストで探したり、おまかせで1曲選んだり、曲名をコピーしてコメントに貼れる。開くと最初に封筒から手紙が出る演出があり。おすすめの小花マークと、リリースから3か月以内の新しい曲にNEWマークが付く。REALITY・X・YouTube・noteへのリンク、準備中のリクエスト窓、アイコンで開くプロフィール、最後に手描きのサインとネームロゴ、お知らせと作品の準備中の枠、メンバーシープ（ひつじ会）の案内と今月の特典と2周年カウントダウンもある。あたたかいくすみ黄色の便箋に、アイコンの写真を貼ったような見た目。">
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="description" content="ひつじのわるつ（VTuber）のホームページ。歌える曲リストと、曲のリクエストはこちら。">
 <link rel="canonical" href="https://sheepwaltz00.github.io/sheepwaltz/">
@@ -196,13 +196,13 @@ footer{margin-top:28px;text-align:center;font-size:14px;color:var(--soft)}
 <button type="button" id="top" aria-label="ページの一番上へ戻る" hidden data-track="TOPへ戻る"><span aria-hidden="true">↑</span>TOP</button>
 </main>
 <script>
-/* DATA START : 毎週の更新はここだけを書き換える。[曲名, アーティスト, 追加日"YYYY-MM-DD"または"", おすすめ1/0] */
+/* DATA START : 毎週の更新はここだけを書き換える。[曲名, アーティスト, 曲のリリース日"YYYY-MM-DD"（リリースから3か月以内の曲だけ。古い曲は""）, おすすめ1/0] */
 const UPDATED = "2026年12月9日";
 const SONGS = [
 ["にゃんにゃんにゃん","コレサワ","",1],
 ["たばこ","コレサワ","",1],
 ["明日への手紙","手嶌葵","",1],
-["メタモルフォーゼ","氷渡香名江（学園アイドルマスター）","2026-12-09",1],
+["メタモルフォーゼ","氷渡香名江（学園アイドルマスター）","2026-11-16",1],
 ["晴る","ヨルシカ","",0],
 ["春泥棒","ヨルシカ","",0],
 ["怪獣の花唄","Vaundy","",0]
@@ -231,7 +231,8 @@ async function copy(song, btn){
   catch(e){$("pick").textContent="この曲をコメントしてね：" + s}
 }
 let mode="all";
-const isNew=s=>!!s[2]&&Date.now()-Date.parse(s[2]+"T00:00:00+09:00")<30*864e5;
+/* NEW＝曲そのもののリリースから3か月以内 */
+const isNew=s=>{if(!s[2])return false;const d=new Date(s[2]+"T00:00:00+09:00");d.setMonth(d.getMonth()+3);return Date.now()<d.getTime()};
 const pass=(s,m=mode)=>m==="all"||(m==="rec"&&!!s[3])||(m==="new"&&isNew(s));
 function render(){
   /* ひらがな・カタカナ・英字の違いを無視して探す。漢字は読み（YOMI）も対象 */
@@ -247,7 +248,7 @@ function render(){
     songs.forEach(s=>{const b=el("button");b.type="button";b.dataset.title=s[0];
       const t=el("span",s[0],"t");
       if(s[3]){const h=el("span","","heart");h.setAttribute("role","img");h.setAttribute("aria-label","おすすめ");t.append(h)}
-      if(s[2]&&Date.now()-Date.parse(s[2]+"T00:00:00+09:00")<30*864e5)t.append(el("span","NEW","new"));
+      if(isNew(s))t.append(el("span","NEW","new"));
       b.append(t,el("span","コピー","c"));b.onclick=()=>copy(s,b);
       const li=el("li");li.append(b);ul.append(li)});
     list.append(ul)});
