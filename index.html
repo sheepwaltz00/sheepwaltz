@@ -219,7 +219,7 @@ const YOMI = {
 };
 /* DATA END */
 const $ = id => document.getElementById(id);
-$("updated").textContent = UPDATED + " 更新";
+/* 更新日はGitHub版では表示しない */
 function el(tag, text, cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 async function copy(song, btn){
   document.querySelectorAll("li button.on").forEach(b=>b.classList.remove("on"));
@@ -300,7 +300,6 @@ top_.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: r
     SONGS.length=0;songs.forEach(x=>SONGS.push(x));
     if(d.yomi&&typeof d.yomi==="object"){Object.keys(YOMI).forEach(k=>delete YOMI[k]);
       Object.keys(d.yomi).forEach(k=>{if(typeof d.yomi[k]==="string")YOMI[k]=d.yomi[k]})}
-    if(isDate(d.latest)){const [y,m,dd]=d.latest.split("-").map(Number);$("updated").textContent=y+"年"+m+"月"+dd+"日 更新"}
     chips.forEach(c=>{c.querySelector("small").textContent=SONGS.filter(s=>pass(s,c.dataset.mode)).length});
     render();return true};
   try{const c=localStorage.getItem(KEY);if(c)apply(JSON.parse(c))}catch(e){}
